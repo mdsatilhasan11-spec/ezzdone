@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b6e4f" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>Expense Tracker 2026</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Expense Tracker</p>
+          <h1>Spreadsheet-style daily spending app</h1>
+          <p class="hero-copy">
+            Built around the layout in your workbook: monthly tracking, visible
+            totals, payment method labels, and a daily reminder that asks what
+            was bought and how much was spent.
+          </p>
+        </div>
+        <section class="reminder-card">
+          <h2>Daily check-in</h2>
+          <label class="stacked-field">
+            <span>Reminder time</span>
+            <input id="reminder-time" type="time" />
+          </label>
+          <div class="reminder-actions">
+            <button id="save-reminder" class="primary-button">Save time</button>
+            <button id="enable-notifications" class="ghost-button">
+              Enable notifications
+            </button>
+          </div>
+          <p id="reminder-status" class="microcopy"></p>
+        </section>
+      </header>
+
+      <section class="panel install-panel">
+        <div class="sheet-toolbar">
+          <div>
+            <h2>Install on Android</h2>
+            <p>
+              Open this app in Chrome on Android, then use the install button or
+              Chrome menu to add it to your home screen.
+            </p>
+          </div>
+          <div class="install-actions">
+            <button id="install-app" class="primary-button" type="button" hidden>
+              Install app
+            </button>
+            <button id="share-app" class="ghost-button" type="button">
+              Share
+            </button>
+          </div>
+        </div>
+        <p id="install-status" class="microcopy">
+          After install, it opens like a real app and keeps working offline.
+        </p>
+      </section>
+
+      <main class="layout">
+        <section class="panel control-panel">
+          <div class="panel-heading">
+            <h2>Quick entry</h2>
+            <p>Use this any time, or wait for the daily reminder prompt.</p>
+          </div>
+          <form id="expense-form" class="expense-form">
+            <label class="stacked-field">
+              <span>Date</span>
+              <input id="entry-date" name="date" type="date" required />
+            </label>
+            <label class="stacked-field">
+              <span>Product or service</span>
+              <input
+                id="entry-name"
+                name="name"
+                type="text"
+                placeholder="Bazar, rent, metro, laundry..."
+                required
+              />
+            </label>
+            <label class="stacked-field">
+              <span>Amount spent</span>
+              <input
+                id="entry-amount"
+                name="amount"
+                type="number"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                required
+              />
+            </label>
+            <label class="stacked-field">
+              <span>Payment type</span>
+              <select id="entry-payment" name="paymentType" required>
+                <option value="Debit">Debit</option>
+                <option value="Credit">Credit</option>
+                <option value="Cash">Cash</option>
+                <option value="Loan">Loan</option>
+              </select>
+            </label>
+            <label class="stacked-field">
+              <span>Analyse / note</span>
+              <input
+                id="entry-note"
+                name="note"
+                type="text"
+                placeholder="Optional note"
+              />
+            </label>
+            <button class="primary-button" type="submit">Add to sheet</button>
+          </form>
+        </section>
+
+        <section class="panel summary-panel">
+          <div class="panel-heading">
+            <h2>Month summary</h2>
+            <p>Totals stay visible like the top area of your spreadsheet.</p>
+          </div>
+          <div class="summary-grid">
+            <article class="metric">
+              <span>Total spent</span>
+              <strong id="total-spent">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Debit</span>
+              <strong id="total-debit">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Credit</span>
+              <strong id="total-credit">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Cash</span>
+              <strong id="total-cash">$0.00</strong>
+            </article>
+            <article class="metric">
+              <span>Loan</span>
+              <strong id="total-loan">$0.00</strong>
+            </article>
+            <article class="metric accent">
+              <span>Entries this month</span>
+              <strong id="entry-count">0</strong>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <section class="panel sheet-panel">
+        <div class="sheet-toolbar">
+          <div>
+            <h2>Monthly sheet</h2>
+            <p>Tabs mirror the monthly pages in your workbook.</p>
+          </div>
+          <div class="sheet-actions">
+            <div id="month-tabs" class="month-tabs" aria-label="Months"></div>
+            <button id="export-month" class="ghost-button">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="sheet-wrap">
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Product/Service</th>
+                <th>Price</th>
+                <th>Credit/Debit/Cash</th>
+                <th>Analyse</th>
+              </tr>
+            </thead>
+            <tbody id="sheet-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel loans-panel">
+        <div class="sheet-toolbar">
+          <div>
+            <h2>Loans sheet</h2>
+            <p>Separate tracker inspired by your “Loans 26” tab.</p>
+          </div>
+        </div>
+        <form id="loan-form" class="loan-form">
+          <label class="stacked-field">
+            <span>Name</span>
+            <input id="loan-name" name="name" type="text" required />
+          </label>
+          <label class="stacked-field">
+            <span>Date</span>
+            <input id="loan-date" name="date" type="date" required />
+          </label>
+          <label class="stacked-field">
+            <span>Given</span>
+            <input id="loan-given" name="given" type="number" min="0" step="0.01" required />
+          </label>
+          <label class="stacked-field">
+            <span>Total</span>
+            <input id="loan-total" name="total" type="number" min="0" step="0.01" required />
+          </label>
+          <button class="primary-button" type="submit">Add loan</button>
+        </form>
+        <div class="sheet-wrap">
+          <table class="sheet-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Date</th>
+                <th>Given</th>
+                <th>Total</th>
+                <th>Remaining Balance</th>
+              </tr>
+            </thead>
+            <tbody id="loan-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="reminder-dialog" class="reminder-dialog">
+      <form id="reminder-form" method="dialog" class="reminder-dialog-form">
+        <div>
+          <p class="eyebrow">Daily Reminder</p>
+          <h2>What did you buy today?</h2>
+          <p class="hero-copy">
+            Add the product or service, the amount, and whether it was debit,
+            credit, cash, or loan.
+          </p>
+        </div>
+        <label class="stacked-field">
+          <span>Product or service</span>
+          <input id="modal-name" name="name" type="text" required />
+        </label>
+        <label class="stacked-field">
+          <span>Amount spent</span>
+          <input id="modal-amount" name="amount" type="number" min="0" step="0.01" required />
+        </label>
+        <label class="stacked-field">
+          <span>Payment type</span>
+          <select id="modal-payment" name="paymentType" required>
+            <option value="Debit">Debit</option>
+            <option value="Credit">Credit</option>
+            <option value="Cash">Cash</option>
+            <option value="Loan">Loan</option>
+          </select>
+        </label>
+        <label class="stacked-field">
+          <span>Analyse / note</span>
+          <input id="modal-note" name="note" type="text" placeholder="Optional note" />
+        </label>
+        <div class="reminder-actions">
+          <button value="cancel" class="ghost-button" type="button" id="dismiss-reminder">
+            Later
+          </button>
+          <button class="primary-button" type="submit">Save entry</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,349 @@
+:root {
+  --bg: #f3efe6;
+  --panel: rgba(255, 252, 245, 0.88);
+  --panel-strong: #fffaf1;
+  --line: rgba(88, 64, 40, 0.14);
+  --text: #2f2418;
+  --muted: #6f5c48;
+  --accent: #0b6e4f;
+  --accent-soft: rgba(11, 110, 79, 0.12);
+  --warm: #d26a2c;
+  --shadow: 0 24px 60px rgba(86, 55, 20, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(210, 106, 44, 0.18), transparent 32%),
+    radial-gradient(circle at top right, rgba(11, 110, 79, 0.16), transparent 30%),
+    linear-gradient(180deg, #f8f3e7 0%, var(--bg) 100%);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.page-shell {
+  width: min(1200px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+.hero,
+.layout,
+.sheet-panel,
+.loans-panel {
+  margin-top: 1.5rem;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--warm);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-family: "Courier New", monospace;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(2.5rem, 6vw, 4.7rem);
+  line-height: 0.92;
+  max-width: 12ch;
+}
+
+.hero-copy,
+.microcopy,
+.panel-heading p,
+.sheet-toolbar p {
+  color: var(--muted);
+}
+
+.panel,
+.reminder-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.reminder-card,
+.panel {
+  padding: 1.25rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 1.25rem;
+}
+
+.expense-form,
+.loan-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.loan-form {
+  margin-bottom: 1.25rem;
+}
+
+.stacked-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.stacked-field span {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.stacked-field input,
+.stacked-field select {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(88, 64, 40, 0.16);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.primary-button,
+.ghost-button {
+  border-radius: 999px;
+  padding: 0.9rem 1.25rem;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.primary-button {
+  border: 0;
+  background: var(--accent);
+  color: white;
+}
+
+.ghost-button {
+  background: transparent;
+  border: 1px solid rgba(88, 64, 40, 0.18);
+  color: var(--text);
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.month-tab:hover {
+  transform: translateY(-1px);
+}
+
+.expense-form button,
+.loan-form button {
+  align-self: end;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.metric {
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.7);
+  padding: 1rem;
+}
+
+.metric span {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+}
+
+.metric strong {
+  font-size: 1.45rem;
+}
+
+.metric.accent {
+  background: var(--accent-soft);
+}
+
+.sheet-toolbar,
+.reminder-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.install-panel {
+  margin-top: 1.5rem;
+}
+
+.install-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sheet-actions,
+.month-tabs {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.month-tab {
+  border: 1px solid rgba(88, 64, 40, 0.14);
+  background: rgba(255, 255, 255, 0.76);
+  color: var(--text);
+  padding: 0.65rem 0.85rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.month-tab.active {
+  background: var(--accent);
+  color: white;
+  border-color: transparent;
+}
+
+.sheet-wrap {
+  overflow: auto;
+  margin-top: 1rem;
+  border-radius: 24px;
+  border: 1px solid var(--line);
+  -webkit-overflow-scrolling: touch;
+}
+
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+  background: var(--panel-strong);
+}
+
+.sheet-table th,
+.sheet-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.sheet-table th {
+  position: sticky;
+  top: 0;
+  background: #f7f0e2;
+  z-index: 1;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  padding: 2rem;
+}
+
+.reminder-dialog {
+  width: min(520px, calc(100% - 2rem));
+  border: 0;
+  border-radius: 28px;
+  padding: 0;
+  box-shadow: 0 24px 80px rgba(31, 21, 10, 0.28);
+}
+
+.reminder-dialog::backdrop {
+  background: rgba(27, 22, 17, 0.44);
+  backdrop-filter: blur(6px);
+}
+
+.reminder-dialog-form {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+input,
+select,
+button {
+  min-height: 48px;
+}
+
+@media (max-width: 920px) {
+  .install-actions,
+  .sheet-actions {
+    width: 100%;
+  }
+
+  .install-actions button,
+  .sheet-actions button {
+    flex: 1 1 180px;
+  }
+}
+
+@media (max-width: 920px) {
+  .hero,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .expense-form,
+  .loan-form,
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-shell {
+    width: min(100% - 1rem, 1200px);
+    padding-top: 1rem;
+  }
+
+  .panel,
+  .reminder-card {
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  h1 {
+    font-size: 2.3rem;
+  }
+
+  .month-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 0.25rem;
+  }
+
+  .month-tab {
+    white-space: nowrap;
+  }
+
+  .sheet-table th,
+  .sheet-table td {
+    padding: 0.75rem;
+  }
+}
